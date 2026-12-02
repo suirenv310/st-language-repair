@@ -6,6 +6,6 @@
   "js": "index.js",
   "css": "style.css",
   "author": "Language Repair contributors",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "minimum_client_version": "1.19.0"
 }

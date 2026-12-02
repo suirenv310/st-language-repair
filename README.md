@@ -25,8 +25,8 @@ Requires SillyTavern 1.19.0 or later.
 ## Repair a reply
 
 1. Open the reply's **⋯** menu and click the spell-check icon. The settings panel also has **Scan latest AI reply**.
-2. Inspect locally flagged phrases. **Suggest repairs** sends each phrase and the configured number of surrounding words to the selected API. The scanner defaults to eight words on each side.
-3. Review the proposed replacements and click **Apply selected**. The selected edits are written to the active reply and its current swipe. Open the same reply's repair dialog again to undo the last repair during the current page session.
+2. Inspect locally flagged phrases. Click **Remove** beside any false positive to exclude it from this review. **Suggest repairs** sends the remaining flagged phrases with surrounding words to the selected API. The scanner defaults to eight context words on each side.
+3. Review the proposed replacements. Remove or uncheck any suggestions you want to skip, then click **Apply selected**. The selected edits are written to the active reply and its current swipe. Open the same reply's repair dialog again to undo the last repair during the current page session.
 
 Enable **Automatically repair new AI replies** to apply model suggestions as generation finishes. It starts disabled. Change the target language to match the main language of the reply.
 

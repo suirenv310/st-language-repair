@@ -71,11 +71,22 @@
 }
 
 .lr-hit {
-    display: block;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
     padding: 0.5rem 0;
     border-top: 1px solid var(--SmartThemeBorderColor);
+}
+
+.lr-hit-content {
+    flex: 1;
+    min-width: 0;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+}
+
+.lr-remove {
+    flex: 0 0 auto;
 }
 
 .lr-hit small {

@@ -188,25 +188,49 @@ function buildReview() {
 
 const reviewStatus = message => { field('review-status').textContent = message; };
 
-function renderHits(hits, proposed = false) {
+function renderHits(active, proposed = false) {
     const list = field('results');
+    const key = proposed ? 'repairs' : 'hits';
     list.replaceChildren();
-    for (const hit of hits) {
-        const row = document.createElement(proposed ? 'label' : 'div');
+    for (const hit of active[key]) {
+        const row = document.createElement('div');
         row.className = 'lr-hit';
+        const content = document.createElement(proposed ? 'label' : 'div');
+        content.className = 'lr-hit-content';
         if (proposed) {
             const checkbox = document.createElement('input');
             checkbox.type = 'checkbox';
             checkbox.checked = true;
             checkbox.value = hit.id;
-            row.append(checkbox, ' ');
+            content.append(checkbox, ' ');
         }
         const mark = document.createElement('mark');
         mark.textContent = hit.text;
-        row.append(hit.left, mark, hit.right);
+        content.append(hit.left, mark, hit.right);
         const info = document.createElement('small');
         info.textContent = proposed ? 'Replace with: ' + hit.replacement : hit.reasons.join(' · ');
-        row.append(info);
+        content.append(info);
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'menu_button lr-remove';
+        remove.textContent = 'Remove';
+        remove.setAttribute('aria-label', 'Remove from review: ' + hit.text);
+        remove.addEventListener('click', () => {
+            if (busy || review !== active) return;
+            const next = (row.nextElementSibling ?? row.previousElementSibling)?.querySelector('.lr-remove');
+            active[key] = active[key].filter(item => item.id !== hit.id);
+            row.remove();
+
+            const remaining = active[key].length;
+            field(proposed ? 'apply' : 'suggest').hidden = remaining === 0;
+            const itemLabel = proposed ? 'suggestion' : 'flagged phrase';
+            reviewStatus(remaining
+                ? remaining + ' ' + itemLabel + (remaining === 1 ? ' remains.' : 's remain.')
+                : 'No ' + itemLabel + 's left to review.');
+            (next ?? field('close')).focus();
+        });
+        row.append(content, remove);
         list.append(row);
     }
 }
@@ -234,7 +258,7 @@ async function openReview(index) {
     try {
         active.hits = scan(source.text, await dictionary(config.language), config);
         if (review !== active) return;
-        renderHits(active.hits);
+        renderHits(active);
         field('suggest').hidden = !active.hits.length;
         reviewStatus(active.hits.length
             ? active.hits.length + ' flagged phrase(s). No API request has been made.'
@@ -249,6 +273,7 @@ async function withReview(action) {
     if (!active || busy) return;
     busy = true;
     for (const id of ['suggest', 'apply', 'undo']) field(id).disabled = true;
+    field('results').inert = true;
     try {
         if (!isCurrent(active.source) || !editable()) throw new Error('This reply changed or is being edited. Close and scan again.');
         await action(active);
@@ -257,6 +282,7 @@ async function withReview(action) {
     } finally {
         busy = false;
         for (const id of ['suggest', 'apply', 'undo']) field(id).disabled = false;
+        field('results').inert = false;
         wakeQueue();
     }
 }
@@ -271,7 +297,7 @@ function bindReview() {
         if (!isCurrent(active.source)) throw new Error('This reply changed. Close and scan again.');
         field('suggest').hidden = true;
         field('apply').hidden = !active.repairs.length;
-        renderHits(active.repairs, true);
+        renderHits(active, true);
         reviewStatus(active.repairs.length ? 'Select the suggestions to apply to this reply.' : 'The model found no edits it could apply.');
     }));
 
