@@ -1,0 +1,11 @@
+{
+  "display_name": "Language Repair",
+  "loading_order": 80,
+  "requires": [],
+  "optional": ["connection-manager"],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "Language Repair contributors",
+  "version": "1.0.2",
+  "minimum_client_version": "1.19.0"
+}

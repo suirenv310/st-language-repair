@@ -1,0 +1,72 @@
+<div id="st-language-repair" class="extension_container">
+  <div class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header">
+      <b>Language Repair</b>
+      <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+    </div>
+    <div class="inline-drawer-content">
+      <div class="lr-fields">
+        <label>Repair profile
+          <select id="lr-profiles" class="text_pole"></select>
+        </label>
+        <div class="lr-actions">
+          <input id="lr-profile-name" class="text_pole" placeholder="Profile name" aria-label="Profile name" maxlength="80" autocomplete="off">
+          <button id="lr-profile-save" class="menu_button" type="button">Save</button>
+          <button id="lr-profile-delete" class="menu_button" type="button">Delete</button>
+        </div>
+        <label>Connection
+          <select id="lr-mode" class="text_pole">
+            <option value="st">SillyTavern Connection Profile</option>
+            <option value="custom">Custom API (OpenAI-compatible)</option>
+          </select>
+        </label>
+        <label id="lr-st-fields">SillyTavern profile
+          <select id="lr-st-profile" class="text_pole"></select>
+        </label>
+        <div id="lr-custom-fields" class="lr-fields" hidden>
+          <label>Base URL
+            <input id="lr-url" class="text_pole" type="url" placeholder="https://your-provider.example/v1" autocomplete="off">
+          </label>
+          <label>Saved SillyTavern custom API key
+            <select id="lr-secret" class="text_pole"></select>
+          </label>
+          <label>Temporary API key
+            <input id="lr-key" class="text_pole" type="password" placeholder="Optional · current page only" autocomplete="off">
+          </label>
+        </div>
+        <label id="lr-model-label">Model override
+          <input id="lr-model" class="text_pole" autocomplete="off">
+        </label>
+        <div class="lr-grid">
+          <label>Temperature
+            <input id="lr-temperature" class="text_pole" type="number" min="0" max="2" step="0.05" placeholder="Preset default">
+          </label>
+          <label>Target language
+            <select id="lr-language" class="text_pole">
+              <option value="vi">Tiếng Việt</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+        </div>
+        <label>Context words on each side
+          <input id="lr-context" class="text_pole" type="number" min="2" max="20" step="1">
+        </label>
+        <label>Ignore words
+          <textarea id="lr-ignored" class="text_pole" rows="2" placeholder="Slang and preferred loanwords" spellcheck="false"></textarea>
+        </label>
+        <label>Protected names
+          <textarea id="lr-names" class="text_pole" rows="2" placeholder="Extra names and aliases, one per line" spellcheck="false"></textarea>
+        </label>
+        <label class="checkbox_label">
+          <input id="lr-auto" type="checkbox">
+          <span>Automatically repair new AI replies</span>
+        </label>
+        <div class="lr-actions">
+          <button id="lr-test" class="menu_button" type="button">Test connection</button>
+          <button id="lr-latest" class="menu_button" type="button">Scan latest AI reply</button>
+        </div>
+        <small id="lr-settings-status" role="status"></small>
+      </div>
+    </div>
+  </div>
+</div>
